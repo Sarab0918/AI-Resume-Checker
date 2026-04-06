@@ -1,0 +1,38 @@
+John Doe
+Senior Full Stack Developer
+john.doe@email.com | (555) 123-4567 | linkedin.com/in/johndoe | Seattle, WA
+
+PROFESSIONAL SUMMARY
+Results-driven Full Stack Developer with 5+ years experience building scalable web applications. Expert in React, Node.js, and AWS. Proven track record of delivering 30% performance improvements and leading cross-functional teams.
+
+EXPERIENCE
+Software Engineer, TechCorp Inc. | Seattle, WA | 2020 - Present
+• Developed and deployed 12+ React applications serving 50K+ monthly users
+• Optimized database queries reducing load time from 3s to 800ms (62% improvement)
+• Led migration to microservices architecture on AWS, saving $15K annually
+• Implemented CI/CD pipelines with Docker and GitHub Actions
+
+Frontend Developer, StartUp LLC | Remote | 2018 - 2020
+• Built responsive e-commerce platform with React/Redux (Vue.js for admin)
+• Integrated Stripe payments processing $2M+ transactions annually
+• Collaborated with UX team to improve conversion rate by 25%
+
+EDUCATION
+B.S. Computer Science, University of Washington | 2018
+GPA: 3.8 | Relevant Coursework: Algorithms, Distributed Systems
+
+SKILLS
+Languages: JavaScript (ES6+), Python, Java, SQL
+Frameworks: React, Node.js, Express, Vue.js, Django
+Cloud: AWS (EC2, S3, Lambda), Docker
+Database: PostgreSQL, MongoDB, Redis
+Tools: Git, Webpack, Jest, CI/CD
+
+CERTIFICATIONS
+AWS Certified Developer - Associate 2022
+Google Professional Cloud Architect 2021
+
+PROJECTS
+Portfolio Website - React, Next.js, Vercel (johndoe.dev)
+Task Manager - Full-stack MERN app with real-time updates
+

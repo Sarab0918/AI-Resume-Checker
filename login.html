@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AI Resume Checker</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { 
+            background: var(--bg-gradient); 
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .login-container {
+            background: var(--card-bg);
+            padding: 3rem; 
+            border-radius: var(--border-radius); 
+            box-shadow: var(--card-shadow);
+            width: 100%; max-width: 420px;
+            text-align: center;
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group input {
+            width: 100%; padding: 1rem; border: 2px solid rgba(20,184,166,0.4);
+            border-radius: 12px; background: var(--card-bg);
+            color: var(--text-primary); font-size: 1rem;
+        }
+        .form-group input:focus {
+            outline: none; border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(20,184,166,0.2);
+        }
+        .btn { 
+            width: 100%; padding: 1rem; font-size: 1.1rem;
+            border-radius: 12px; cursor: pointer; font-weight: 600;
+            transition: var(--transition); margin: 0.5rem 0;
+        }
+        .btn-primary { background: var(--primary); color: white; border: none; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(20,184,166,0.4); }
+        .btn-secondary { background: transparent; color: var(--text-primary); border: 2px solid var(--text-secondary); }
+        .back-link { margin-top: 1.5rem; }
+        .back-link a { color: var(--primary); text-decoration: none; }
+    </style>
+</head>
+<body data-theme="dark">
+    <div class="login-container">
+        <h2 style="color: var(--primary); margin-bottom: 1.5rem;">🤖 AI Resume Checker</h2>
+        
+        <div id="login-form">
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-primary);">Welcome Back</h3>
+            <div class="form-group">
+                <input type="text" id="login-username" placeholder="Username">
+            </div>
+            <div class="form-group">
+                <input type="password" id="login-password" placeholder="Password">
+            </div>
+            <button class="btn btn-primary" onclick="Auth.login(document.getElementById('login-username').value, document.getElementById('login-password').value)">Login</button>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 1rem;">
+                Don't have account? <a href="#" onclick="showRegister()">Register</a>
+            </p>
+        </div>
+        
+        <div id="register-form" style="display:none;">
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-primary);">Create Account</h3>
+            <div class="form-group">
+                <input type="text" id="reg-username" placeholder="Choose username">
+            </div>
+            <div class="form-group">
+                <input type="password" id="reg-password" placeholder="Password">
+            </div>
+            <button class="btn btn-primary" onclick="Auth.register(document.getElementById('reg-username').value, document.getElementById('reg-password').value)">Sign Up</button>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 1rem;">
+                Have account? <a href="#" onclick="showLogin()">Login</a>
+            </p>
+        </div>
+        
+        <div class="back-link">
+            <a href="index.html">← Back to Resume Checker</a>
+        </div>
+        
+        <script src="auth.js"></script>
+        <script>
+            function showRegister() {
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('register-form').style.display = 'block';
+            }
+            
+            function showLogin() {
+                document.getElementById('register-form').style.display = 'none';
+                document.getElementById('login-form').style.display = 'block';
+            }
+            
+            // Auto-redirect on success
+            const checkResult = (result) => {
+                if (result.success) {
+                    alert(result.message);
+                    setTimeout(() => window.location.href = 'index.html', 1000);
+                } else {
+                    alert(result.message);
+                }
+            };
+            
+            window.Auth.login = (username, password) => {
+                const result = Auth.login(username, password);
+                checkResult(result);
+            };
+            
+            window.Auth.register = (username, password) => {
+                const result = Auth.register(username, password);
+                checkResult(result);
+            };
+        </script>
+    </div>
+</body>
+</html>
+
